@@ -8,7 +8,11 @@ if ('IntersectionObserver' in window) {
       sectionLinks.forEach((link) => {
         const isCurrent = link.hash === `#${entry.target.id}`;
         link.classList.toggle('is-current', isCurrent);
-        if (isCurrent && window.innerWidth <= 720) link.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        if (isCurrent && window.innerWidth <= 720) {
+          const railNav = link.parentElement;
+          const targetLeft = link.offsetLeft - (railNav.clientWidth - link.offsetWidth) / 2;
+          railNav.scrollTo({ left: targetLeft, behavior: 'smooth' });
+        }
       });
     });
   }, { rootMargin: '-20% 0px -65% 0px' });
